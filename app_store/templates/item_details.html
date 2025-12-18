@@ -1,0 +1,176 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Деталі товару - Vovam{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'item_details.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="item-details-section">
+    <div class="container">
+        <div class="item-details-wrapper">
+            <!-- Left Sidebar - Product Image -->
+            <aside class="item-sidebar-left">
+                <div class="product-image-main">
+                    <img src="https://placehold.co/600x400" alt="Картинка товару">
+                </div>
+            </aside>
+
+            <!-- Center - Main Product Details -->
+            <main class="item-content-center">
+                <div class="product-header">
+                    <h1 class="product-title">Розетка Schneider Electric Asfora</h1>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="rating-text">4.8 (245 відгуків)</span>
+                    </div>
+                </div>
+
+                <!-- Price and Quantity Selector -->
+                <div class="product-purchase">
+                    <div class="price-section">
+                        <span class="price-label">Ціна</span>
+                        <span class="price-value">289 грн</span>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <label for="quantity">Кількість:</label>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" id="qty-decrease">-</button>
+                            <input type="number" id="quantity" name="quantity" value="1" min="1">
+                            <button class="qty-btn" id="qty-increase">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-lg" id="cart-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Кошик
+                    </button>
+                    <button class="btn btn-outline btn-lg">
+                        <i class="fa-regular fa-heart"></i>
+                        Вподобайка
+                    </button>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Specs -->
+            <aside class="item-sidebar-right">
+                <div class="product-specs">
+                    <div class="product-info-details">
+                        <h3>Інформація про товар</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Бренд:</span>
+                                <span class="info-value">Schneider Electric</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Модель:</span>
+                                <span class="info-value">Asfora</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Колір:</span>
+                                <span class="info-value">Білий</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Матеріал:</span>
+                                <span class="info-value">Пластик</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Наявність:</span>
+                                <span class="info-value in-stock">В наявності</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Доставка:</span>
+                                <span class="info-value">1-2 дні</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <!-- Bottom bar -->
+            <div class="bottombar">
+                <div class="similar-products">
+                    <h3>Схожі товари</h3>
+                    <div class="similar-products-grid">
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                        <div class="similar-product-item">
+                            <div class="similar-product-image"></div>
+                            <h4>Схожий продукт</h4>
+                            <p class="price">89 грн</p>
+                            <button class="btn btn-sm">Переглянути</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'cart.html' %}
+
+<script>
+    // Quantity selector functionality
+    const qtyInput = document.getElementById('quantity');
+    const qtyDecrease = document.getElementById('qty-decrease');
+    const qtyIncrease = document.getElementById('qty-increase');
+
+    qtyDecrease.addEventListener('click', () => {
+        if (parseInt(qtyInput.value) > 1) {
+            qtyInput.value = parseInt(qtyInput.value) - 1;
+        }
+    });
+
+    qtyIncrease.addEventListener('click', () => {
+        qtyInput.value = parseInt(qtyInput.value) + 1;
+    });
+    // Add item to cart from item_details.html
+    addToCart('Розетка Schneider Electric Asfora', 289);
+</script>
+
+{% endblock %}

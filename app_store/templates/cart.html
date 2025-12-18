@@ -1,0 +1,184 @@
+<!-- Cart Modal Overlay -->
+<div class="modal-overlay" id="cart-overlay"></div>
+
+<!-- Cart Toggle Button -->
+<button class="modal-toggle-btn" id="cart-toggle-btn" title="Перейти до Обраного">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<!-- Cart Modal Panel -->
+<div class="cart-modal" id="cart-modal">
+    <div class="cart-modal-header">
+        <h2>Кошик</h2>
+        <button class="cart-modal-close" id="cart-close-btn">
+            <i class="fa-solid fa-times"></i>
+        </button>
+    </div>
+    <div class="cart-modal-content">
+        <div class="cart-items-grid" id="cart-items-grid">
+            <!-- Cart items will be rendered here by JavaScript -->
+        </div>
+    </div>
+    <div class="cart-modal-footer">
+        <button class="btn btn-primary btn-block btn-checkout">Оформити</button>
+    </div>
+</div>
+
+<script>
+    // Cart management
+    class CartManager {
+        constructor() {
+            this.cart = this.loadCart();
+            this.grid = document.getElementById('cart-items-grid');
+            this.renderCart();
+            this.attachEventListeners();
+        }
+
+        loadCart() {
+            const saved = localStorage.getItem('cart');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            // Sample items on first load
+            return [
+                { id: 1, name: 'Розетка Schneider', price: 289 },
+                { id: 2, name: 'Вимикач legrand', price: 150 },
+                { id: 3, name: 'Кабель 2x2.5', price: 45 },
+                { id: 4, name: 'Крепеж пластик', price: 20 },
+                
+            ];
+        }
+
+        saveCart() {
+            localStorage.setItem('cart', JSON.stringify(this.cart));
+            this.updateBadge();
+        }
+
+        renderCart() {
+            this.grid.innerHTML = '';
+            this.cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-grid-item';
+                itemEl.innerHTML = `
+                    <div class="cart-grid-image">
+                        <div class="cart-item-info-tooltip">
+                            <strong>${item.name}</strong>
+                            <p>${item.price} грн</p>
+                        </div>
+                    </div>
+                    <button class="cart-grid-remove" data-id="${item.id}">видалити</button>
+                `;
+                this.grid.appendChild(itemEl);
+            });
+            this.attachRemoveButtons();
+        }
+
+        attachRemoveButtons() {
+            document.querySelectorAll('.cart-grid-remove').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const id = parseInt(btn.dataset.id);
+                    this.removeItem(id);
+                });
+            });
+        }
+
+        removeItem(id) {
+            this.cart = this.cart.filter(item => item.id !== id);
+            this.saveCart();
+            this.renderCart();
+        }
+
+        addItem(name, price) {
+            const newId = Math.max(...this.cart.map(i => i.id), 0) + 1;
+            this.cart.push({ id: newId, name, price });
+            this.saveCart();
+            this.renderCart();
+        }
+
+        updateBadge() {
+            const badge = document.querySelector('.cart-badge');
+            if (badge) {
+                badge.textContent = this.cart.length;
+            }
+        }
+
+        attachEventListeners() {
+            // Open/close modal
+            const cartBtn = document.querySelector('.cart-btn');
+            const cartModal = document.getElementById('cart-modal');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartCloseBtn = document.getElementById('cart-close-btn');
+            const cartToggleBtn = document.getElementById('cart-toggle-btn');
+
+            if (cartBtn) {
+                cartBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    cartModal.classList.add('active');
+                    cartOverlay.classList.add('active');
+                    if (cartToggleBtn) cartToggleBtn.style.opacity = '1';
+                    if (cartToggleBtn) cartToggleBtn.style.pointerEvents = 'auto';
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+
+            function closeCartModal() {
+                cartModal.classList.remove('active');
+                cartOverlay.classList.remove('active');
+                if (cartToggleBtn) cartToggleBtn.style.opacity = '0';
+                if (cartToggleBtn) cartToggleBtn.style.pointerEvents = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            if (cartCloseBtn) {
+                cartCloseBtn.addEventListener('click', closeCartModal);
+            }
+
+            if (cartOverlay) {
+                cartOverlay.addEventListener('click', closeCartModal);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && cartModal.classList.contains('active')) {
+                    closeCartModal();
+                }
+            });
+        }
+    }
+
+    // Initialize cart
+    const cart = new CartManager();
+
+    // Global function to add items to cart from product pages
+    window.addToCart = function(name, price) {
+        cart.addItem(name, price);
+        // Optional: Show notification
+        console.log(`Added: ${name} - ${price} грн`);
+    };
+
+    // Toggle button functionality
+    const cartToggleBtn = document.getElementById('cart-toggle-btn');
+    if (cartToggleBtn) {
+        cartToggleBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const cartModal = document.getElementById('cart-modal');
+            const favModal = document.getElementById('favorites-modal');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const favOverlay = document.getElementById('favorites-overlay');
+            const favToggleBtn = document.getElementById('favorites-toggle-btn');
+            
+            // Hide cart, show favorites
+            cartModal.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            cartToggleBtn.style.opacity = '0';
+            cartToggleBtn.style.pointerEvents = 'none';
+            
+            favModal.classList.add('active');
+            favOverlay.classList.add('active');
+            if (favToggleBtn) {
+                favToggleBtn.style.opacity = '1';
+                favToggleBtn.style.pointerEvents = 'auto';
+            }
+        });
+    }
+</script>

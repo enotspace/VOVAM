@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}Вітаємо у V.O.V.A.M {% endblock %}
+{% block content %}  
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'index.css' %}">
+{% endblock %}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title"> Уся техніка для вас і вашого дому у нашому V.O.V.A.M </h1>
+                <p class="hero-description"> Широкий асортимент якісних електротоварів від провідних виробників. Швидка доставка по всій Україні.</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="#catalog">
+                        <span>Переглянути каталог</span>
+                        <i class="fa-solid fa-arrow-right"></i> 
+                    </a>
+                    <button class="btn btn-outline">Акційні товари</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Швидка доставка</strong>
+                            <span>1-2 дні по Україні</span>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Гарантія якості</strong>
+                            <span>Офіційна гарантія</span>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>24/7 підтримка</strong>
+                            <span>Завжди на зв'язку</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-products">
+                    <h3>Хіт продажів</h3>
+                    <p>Найпопулярніші товари цього місяця</p>
+                    <div class="product-grid">
+                        <div class="product-item">
+                            <div class="product-image"></div>
+                            <h4>Розетка Schneider</h4>
+                            <div class="product-info">
+                                <span class="price">89 грн</span>
+                                <div class="rating">
+                                    <i class="fa-slab fa-regular fa-star fa-bounce"></i>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-image"></div>
+                            <h4>Розетка Schneider</h4>
+                            <div class="product-info">
+                                <span class="price">89 грн</span>
+                                <div class="rating">
+                                    <i class="fa-slab fa-regular fa-star fa-bounce"></i>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-image"></div>
+                            <h4>Розетка Schneider</h4>
+                            <div class="product-info">
+                                <span class="price">89 грн</span>
+                                <div class="rating">
+                                    <i class="fa-slab fa-regular fa-star fa-bounce"></i>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-image"></div>
+                            <h4>Розетка Schneider</h4>
+                            <div class="product-info">
+                                <span class="price">89 грн</span>
+                                <div class="rating">
+                                    <i class="fa-slab fa-regular fa-star fa-bounce"></i>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="catalog" class="categories">
+    <div class="container">
+        <div class="section-header">
+            <h2>Каталог товарів</h2>
+            <p>Широкий асортимент електротоварів від провідних світових брендів</p>
+        </div>
+        <div class="categories-grid">
+            <div class="card">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+                    <div class="category-count">2,450+ товарів</div>
+                </div>
+                <div class="category-content">
+                    <h3>Ноутбуки</h3>
+                    <p>Lenovo, Acer, Asus, HP</p>
+                    <div class="category-link">
+                        Переглянути товари →
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-mobile"></i>
+                    </div>
+                    <div class="category-count">3,200+ товарів</div>
+                </div>
+                <div class="category-content">
+                    <h3>Смартфони</h3>
+                    <p>Apple, Samsung, Xiaomi</p>
+                    <div class="category-link">
+                        Переглянути товари →
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <div class="category-count">890+ товарів</div>
+                </div>
+                <div class="category-content">
+                    <h3>Монітори</h3>
+                    <p>HP, Dell, Acer</p>
+                    <div class="category-link">
+                        Переглянути товари →
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <div class="category-count">1,560+ товарів</div>
+                </div>
+                <div class="category-content">
+                    <h3>Компютери</h3>
+                    <p>Lenovo, Acer, Asus</p>
+                    <div class="category-link">
+                        Переглянути товари →
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        
+    </div>
+</section>
+
+{% endblock %}
